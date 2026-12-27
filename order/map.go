@@ -64,7 +64,10 @@ func (m MapSlice) MarshalYAML() (interface{}, error) {
 	node.Content = make([]*goyaml.Node, 0, len(m)*2)
 	for _, item := range m {
 		var knode, vnode goyaml.Node
-		if err := knode.Encode(item.Key); err != nil {
+		if item.Key == "<<" {
+			knode.SetString("<<")
+			knode.Style = goyaml.DoubleQuotedStyle
+		} else if err := knode.Encode(item.Key); err != nil {
 			return nil, err
 		}
 		if err := vnode.Encode(item.Val); err != nil {
